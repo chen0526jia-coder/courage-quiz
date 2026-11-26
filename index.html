@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的心里，住着多少「被讨厌的勇气」？</title>
+<meta name="description" content="15 道情境题，从五个维度测一测你离阿德勒所说的「自由」有多近。基于岸见一郎《被讨厌的勇气》。">
+<meta name="theme-color" content="#1A5DA8">
+<style>
+  :root {
+    --paper: #F6F2E8;
+    --card: #FFFFFF;
+    --ink: #16395E;
+    --ink-soft: #44607F;
+    --meta: #8A97A5;
+    --line: #E4DCC9;
+    --blue: #2E7CC4;
+    --blue-deep: #1A5DA8;
+    --blue-pale: #DCEAF7;
+    --red: #C0392B;
+    --gold: #F2D15C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .serif { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif; }
+  .page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 20px 96px;
+  }
+  .fade { animation: fade .45s ease both; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade { animation: none; }
+    * { transition: none !important; }
+  }
+
+  /* ---- book-cover header ---- */
+  .cover {
+    border-radius: 16px;
+    padding: 44px 24px 40px;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(140px 70px at 18% 22%, rgba(255,255,255,.16), transparent 70%),
+      radial-gradient(190px 90px at 82% 68%, rgba(11,46,94,.45), transparent 72%),
+      radial-gradient(120px 120px at 55% 110%, rgba(11,46,94,.5), transparent 70%),
+      linear-gradient(150deg, #3D86C6 0%, #2E7CC4 35%, #1A5DA8 70%, #155090 100%);
+    box-shadow: 0 14px 34px rgba(26, 93, 168, .22);
+  }
+  .cover .jp {
+    font-size: 13px;
+    letter-spacing: .28em;
+    opacity: .85;
+  }
+  .cover h1 {
+    margin-top: 10px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-shadow: 0 2px 10px rgba(11,46,94,.35);
+  }
+  .cover .sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: .05em;
+  }
+
+  .desc {
+    margin-top: 18px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    text-align: center;
+  }
+  .meta {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--meta);
+    text-align: center;
+  }
+  .center { text-align: center; }
+
+  .btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 13px 36px;
+    border: 1px solid var(--blue-deep);
+    background: var(--blue-deep);
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .btn:hover { opacity: .88; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--blue-deep);
+  }
+  .btn:focus-visible, .opt:focus-visible {
+    outline: 2px solid var(--blue-deep);
+    outline-offset: 3px;
+  }
+
+  /* ---- quiz ---- */
+  .progress {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--meta);
+  }
+  .bar {
+    margin-top: 10px;
+    height: 3px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--blue-deep));
+    transition: width .35s ease;
+  }
+  .q-text {
+    margin-top: 30px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .opts {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.7;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .opt:hover { border-color: var(--blue); box-shadow: 0 3px 12px rgba(46,124,196,.12); }
+  .opt.sel {
+    background: var(--blue-deep);
+    border-color: var(--blue-deep);
+    color: #fff;
+  }
+  .back {
+    margin-top: 20px;
+    background: none;
+    border: none;
+    padding: 6px 0;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--meta);
+    cursor: pointer;
+  }
+  .back:hover { color: var(--blue-deep); }
+  .back[disabled] { opacity: .35; cursor: default; }
+
+  /* ---- result card (shareable) ---- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(26, 93, 168, .14);
+  }
+  .card-band {
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: .18em;
+    color: #fff;
+    background:
+      radial-gradient(120px 50px at 20% 20%, rgba(255,255,255,.16), transparent 70%),
+      radial-gradient(140px 70px at 80% 90%, rgba(11,46,94,.4), transparent 72%),
+      linear-gradient(135deg, #2E7CC4, #1A5DA8);
+  }
+  .card-body {
+    padding: 28px 22px 24px;
+    text-align: center;
+  }
+  #sprite {
+    width: 108px;
+    height: 144px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .score {
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+  }
+  .score b {
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--blue-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .score span { color: var(--meta); font-size: 14px; }
+  .band {
+    margin-top: 2px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--red);
+  }
+  #radar {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+  .card-foot {
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--meta);
+    border-top: 1px dashed var(--line);
+    background: #FBF9F3;
+  }
+
+  .interp {
+    margin-top: 32px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .interp p { margin-top: 14px; }
+  .interp p:first-child { margin-top: 0; }
+
+  .advice {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .advice h3 { font-size: 15px; font-weight: 600; }
+  .advice p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .actions .btn { margin-top: 0; }
+
+  .foot {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--meta);
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- intro -->
+  <section id="intro" class="fade">
+    <div class="cover">
+      <p class="jp">嫌われる勇気</p>
+      <h1 class="serif">被讨厌的勇气</h1>
+      <p class="sub">“自我启发之父”阿德勒的哲学课</p>
+    </div>
+    <p class="desc">15 道情境题，从课题分离、目的论、共同体感觉、自我接纳与人际勇气五个维度，测一测你离阿德勒所说的「自由」有多近。</p>
+    <p class="desc">凭直觉作答即可，没有标准答案。</p>
+    <div class="center"><button class="btn" id="startBtn" type="button">开始测试</button></div>
+    <p class="meta">15 题 · 约 3 分钟 · 满分 100 分 · 基于岸见一郎《被讨厌的勇气》</p>
+  </section>
+
+  <!-- quiz -->
+  <section id="quiz" class="hidden">
+    <div class="progress">
+      <span id="qDim"></span>
+      <span id="qNo"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill" style="width:0%"></i></div>
+    <h2 class="q-text" id="qText"></h2>
+    <div class="opts" id="opts" role="group" aria-label="选项"></div>
+    <button class="back" id="prevBtn" type="button">← 返回上一题</button>
+  </section>
+
+  <!-- result -->
+  <section id="result" class="hidden fade">
+    <div class="card" id="resultCard">
+      <div class="card-band">被讨厌的勇气 · 心理测试</div>
+      <div class="card-body">
+        <canvas id="sprite" width="144" height="192"></canvas>
+        <div class="score"><b id="scoreNum">0</b><span>/ 100 分</span></div>
+        <h2 class="band serif" id="bandTitle"></h2>
+        <p class="tagline" id="tagline"></p>
+        <svg id="radar" viewBox="0 0 220 212" role="img" aria-label="五维度得分雷达图"></svg>
+      </div>
+      <div class="card-foot">阿德勒心理学 · 自我探索量表</div>
+    </div>
+
+    <div class="interp" id="interp"></div>
+
+    <div class="advice">
+      <h3 id="adviceTitle"></h3>
+      <p id="adviceText"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="saveBtn" type="button">保存为图片</button>
+      <button class="btn ghost" id="shareBtn" type="button">复制链接</button>
+      <button class="btn ghost" id="retryBtn" type="button">再测一次</button>
+    </div>
+
+    <p class="foot">本测试基于《被讨厌的勇气》的思想设计，仅供自我探索与娱乐，不构成专业心理诊断或医疗建议。</p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DIM_ORDER = ["boundary", "teleology", "contribution", "present", "courage"];
+  var DIM_SHORT = { boundary: "课题分离", teleology: "目的论", contribution: "共同体感觉", present: "自我接纳", courage: "人际勇气" };
+
+  var DIMS = {
+    boundary:     { name: "课题分离",       advice: "先做一个书写练习：准备一张纸，写下最近最让你烦恼的一件事，然后逐项追问「这件事的结果最终由谁来承担？」——孩子学不学习，承担结果的是孩子；别人如何评价你，承担那份情绪的是对方。把属于别人的课题还回去，不是冷漠，而是尊重。接下来一周，每当焦虑升起时，默问自己一句「这是谁的课题？」你会惊讶地发现，大多数烦恼根本不属于你。把省下来的精力，投到你真正能控制的事情上：你的表达、你的行动、你的态度。" },
+    teleology:    { name: "目的论·自我决定", advice: "试着改写自己的语言习惯：把「因为过去……所以我不能……」统统换成「为了实现……所以我选择……」。阿德勒认为，人不是被过去的原因推着走的机器，而是朝着自己设定的目的行动的存在——你紧紧抓住「原生家庭」「曾经的伤害」不放，有时恰恰是为了给「不改变的自己」寻找心安理得的借口。这一周，选一个你最常说「我没办法」的场景，诚实地写下：我其实「不想做什么」？我「害怕失去什么」？看见自己隐藏的目的，改变就已经开始。" },
+    contribution: { name: "共同体感觉·贡献", advice: "价值感的真正来源不是被表扬，而是「我对他人有用」的主观体验——阿德勒称之为贡献感。请从最小的事开始练习：帮同事带一杯咖啡、认真听完朋友的一段倾诉、在群里耐心回答一个陌生人的问题，做完不声张、不求回报、不期待感谢。持续一周，每天记录一次贡献之后身体的感受。你会慢慢发现：不需要任何人看见，你也确信自己是共同体的一部分。归属感从来不是别人给你留的席位，而是你主动迈出去的那一步。" },
+    present:      { name: "自我接纳·当下",   advice: "自我接纳不是「我肯定能行」的自我暗示，而是诚实地承认「现在的我做不到，但我愿意朝着能做到的方向走」。两个练习：其一，每天睡前写下三件今天真实发生的小事，不评判好坏，只如实记录，再对其中一件「没做好」的事补一句「这是当时条件下的我所能做的」；其二，每天留 10 分钟完整地给「此时此刻」——认真吃一顿饭、专心走一段路，不刷手机、不复盘过去、不预支焦虑。人生不是一条通往山顶的线，而是一连串的刹那；认真地活在此时此刻，本身就是完整的人生。" },
+    courage:      { name: "被讨厌的勇气",    advice: "自由的代价就是被他人讨厌——这不是让你故意惹人厌，而是说：有人讨厌你，恰恰证明你正按照自己的方针自由地活着。请从低风险场景开始练习：在群里表达一次不同意见、拒绝一个不情愿的邀约、穿一件自己喜欢但怕被议论的衣服。每次之后记录两件事：我预想的可怕后果是什么？实际发生的又是什么？你会看到，天没有塌下来。当「被讨厌」不再能勒索你，「被表扬」也就收买不到你——那时，你才真正拿回了人生的方向盘。" }
+  };
+
+  var Q = [
+    { dim: "boundary", text: "同事在背后议论你的工作方案，你最接近的反应是？", opts: [
+      ["想办法向每个人解释清楚，改变他们的看法", 1],
+      ["如何评价我是同事的课题，我把精力放回方案本身", 3],
+      ["反复回想自己哪里做得不好，情绪久久难平复", 0],
+      ["心里不太舒服，但能提醒自己专注能控制的部分", 2]]},
+    { dim: "boundary", text: "父母频繁干涉你的职业选择，你通常会？", opts: [
+      ["试着沟通，但不被理解时会长期内耗", 2],
+      ["为了让父母安心，压抑自己的真实想法", 0],
+      ["认真表达并倾听他们，最终决定权留给自己", 3],
+      ["激烈对抗，一定要让他们承认错误", 1]]},
+    { dim: "boundary", text: "朋友向你借钱，你其实不想借，你会？", opts: [
+      ["不敢拒绝，借完后独自生闷气", 0],
+      ["不借，但愧疚很久，总担心被说小气", 2],
+      ["勉强借了，心里别扭，关系反而变淡", 1],
+      ["坦诚说明难处并拒绝——对方失不失望，是他的课题", 3]]},
+    { dim: "teleology", text: "谈到一段迟迟走不出的失败经历，你更倾向于？", opts: [
+      ["过去不决定现在，关键是我此刻想用它达成什么", 3],
+      ["经历过那些，所以我现在谨慎是理所当然的", 1],
+      ["过去有影响，但我可以决定它对我的意义", 2],
+      ["那段经历塑造了我，我很难真正改变", 0]]},
+    { dim: "teleology", text: "当你说「我性格就是这样，改不了」时，内心更接近？", opts: [
+      ["想改但一直没成功，可能是我缺乏方法", 2],
+      ["确实如此，原生家庭和经历早就决定了我", 0],
+      ["这或许是我在为「不改变」找的理由，我可以重新选择", 3],
+      ["只是自嘲一下，其实从没想过要改变", 1]]},
+    { dim: "teleology", text: "面对一份不喜欢却稳定的工作，你的真实状态是？", opts: [
+      ["一边抱怨一边忍耐，等外部条件成熟", 1],
+      ["承认「不辞职」也是我当下的主动选择，并为此负责", 3],
+      ["想辞不敢辞，觉得自己根本没有选择", 0],
+      ["在做准备，但总觉得时机还没到", 2]]},
+    { dim: "contribution", text: "在团队里，什么时刻让你最有归属感？", opts: [
+      ["我的贡献被公开表扬、排名靠前的时候", 0],
+      ["被团队需要、能帮上忙的时候", 2],
+      ["即使没人看见，我知道自己对共同体有贡献", 3],
+      ["大家都喜欢我、没有人讨厌我的时候", 1]]},
+    { dim: "contribution", text: "对于「为他人做贡献」，你的真实感受是？", opts: [
+      ["愿意帮忙，被感谢时会特别满足", 2],
+      ["帮助别人常让我觉得是在牺牲自己", 0],
+      ["贡献本身让我感受到价值，不依赖回报", 3],
+      ["有帮助别人的意愿，但要先看值不值得", 1]]},
+    { dim: "contribution", text: "遇到一个与你观点完全相反的陌生人，你会？", opts: [
+      ["试图说服对方，分出个对错", 1],
+      ["好奇他的处境，视他为潜在伙伴而非对手", 3],
+      ["避免交流，道不同不相为谋", 0],
+      ["礼貌倾听，但内心已经默默拉黑", 2]]},
+    { dim: "present", text: "对于过去犯下的错误，你通常？", opts: [
+      ["反复自责：「如果当初……就好了」", 0],
+      ["接受它已发生，总结教训后继续前进", 2],
+      ["接纳那是当时条件下的我，专注此刻能做的事", 3],
+      ["尽量不去想，但触景生情时仍会懊恼", 1]]},
+    { dim: "present", text: "关于「自卑感」，你更接近哪一种？", opts: [
+      ["自卑感可以是成长的刺激，但我不与任何人比较", 3],
+      ["用「等我变优秀了一切就好了」来安慰自己", 1],
+      ["自卑让我不舒服，但也能推着我努力", 2],
+      ["自卑是我的弱点，说明我就是不如别人", 0]]},
+    { dim: "present", text: "一个没有任何安排的周末下午，你通常会？", opts: [
+      ["能休息，但心里总惦记着未完成的事", 2],
+      ["感到焦虑，觉得自己在浪费时间", 0],
+      ["安心活在此时此刻，享受平凡的一天", 3],
+      ["刷手机打发时间，过后又觉得空虚", 1]]},
+    { dim: "courage", text: "如果坚持一个你认为正确的想法会被部分人讨厌，你会？", opts: [
+      ["藏起来不说，尽量避免冲突", 1],
+      ["平静地坚持——自由，就是被别人讨厌", 3],
+      ["放弃这个想法，被讨厌太难受了", 0],
+      ["会说出来，但惴惴不安，反复揣测别人的反应", 2]]},
+    { dim: "courage", text: "你如何看待他人的「表扬」与「批评」？", opts: [
+      ["非常在意表扬，被批评会很久缓不过来", 0],
+      ["会受影响，但能分辨哪些评价值得参考", 2],
+      ["不活在别人的评价里，既不追求表扬也不畏惧批评", 3],
+      ["表面不在乎，其实内心渴望被认可", 1]]},
+    { dim: "courage", text: "关于人际关系，你最认同哪种说法？", opts: [
+      ["好的关系需要相互迁就、计较谁付出更多", 2],
+      ["关系本质是竞争，示弱就输了", 0],
+      ["人人都是我的伙伴，横向的关系才让人自由", 3],
+      ["遇到合不来的人，躲开是最省力的", 1]]}
+  ];
+
+  var BANDS = [
+    { min: 82, title: "自由的实践者", tagline: "所谓的自由，就是被别人讨厌。", sprite: 0, paras: [
+      "你是一个内在秩序很稳的人。在人群中你不太「用力」：能坦然拒绝不情愿的请求，说完「不」之后不会反复咀嚼对方的脸色；听到不同意见时，你的第一反应是好奇而不是防御。你早已明白，别人怎么看你是别人的事，所以表扬来了你道谢，批评来了你筛选，两者都动摇不了你的方向盘。",
+      "你对过去有一种少见的释然。不是没有受过伤，而是你拒绝让伤口替自己做决定——谈起曾经的失败，你更像在讲一个「已经读完的章节」，而不是「仍在流血的现场」。你也懂得把心安放在此时此刻，认真吃饭、认真工作、认真爱人，不拿今天的自己去祭献一个虚构的完美明天。",
+      "需要留意的盲区是：你的清醒有时会让身边仍在挣扎的人感到距离，甚至被误读为冷淡或「站着说话不腰疼」。自由不是终点，而是可以传递的东西——当你有余力时，把这份「被讨厌的勇气」温柔地示范给在乎的人，而不是要求他们立刻跟上。"]},
+    { min: 62, title: "觉醒的行动者", tagline: "勇气不是不害怕，而是带着害怕往前走。", sprite: 1, paras: [
+      "你是那种「道理都懂，并且真的在练习」的人。多数时候你能分清哪些是自己的课题：被误解时会难受，但缓过来之后能把精力拉回正轨；做决定时会把父母的期待、同伴的眼光摆上台面看一看，然后自己拍板。你不再轻信「过去决定一切」，开始习惯问「那我现在想怎么办」。",
+      "只是你的自由还不够「稳定供电」。某些深夜，白天没回好的那句话、没争取到的那个认可，仍会突然卷土重来；某些高风险的关系——往往是最亲近、最在意的人面前——你会不自觉退回旧模式：解释、讨好、或者闷着不说。这不是退步，而是说明你的新习惯还没覆盖到最重要的战场。",
+      "你的优势是自我觉察够快，跌回旧模式后能自己发现。接下来不必追求全面开悟，选一个你最常「失守」的具体场景，像练肌肉一样反复练：练多了，稳定就会变成你的默认值。"]},
+    { min: 42, title: "转变中的探索者", tagline: "不是你缺乏能力，只是你缺乏勇气。", sprite: 2, paras: [
+      "你大概率是个敏感且共情力很强的人：别人的一个眼神、一句语气变化，你都能捕捉到——这是天赋，但也是消耗。你常常不自觉地把他人的情绪接过来背在自己身上：朋友皱个眉，你开始复盘自己哪句话说错；家人叹口气，你立刻怀疑是不是自己不够好。你习惯扮演关系里那个「懂事的人」，代价是内心住着一个声音很小的自己。",
+      "理智上，你已经接触到「过去不决定现在」「不必活在他人评价里」这些想法，甚至很认同；但情感上，被否定仍会刺痛，被讨厌仍是不敢想象的事。于是你处在一种拉扯里：想活出自己，又怕失去关系；想拒绝别人，又怕自己不值得被喜欢。",
+      "请相信，这种拉扯恰恰是改变最真实的模样——麻木的人不会挣扎。你不需要立刻变得刀枪不入，只需要从五个维度里最松动的那个开始撬动。记住阿德勒的那句话：不是你缺乏能力，只是你缺乏勇气，而勇气是可以一点点攒的。"]},
+    { min: 0, title: "被过去牵制的旅人", tagline: "重要的不是经历了什么，而是赋予经历什么意义。", sprite: 3, paras: [
+      "你很累吧。你的得分背后，很可能是一个长期自我要求很高、却很少被真正接住的人。你习惯从自己身上找原因：事情搞砸了，是你的错；别人不高兴，是你没做好；甚至别人伤害了你，你反省的还是「是不是我哪里不对」。你的内心住着一个格外严厉的评判者，它拿着过去的错误、父母的期待、别人的眼光，一刻不停地审问你。",
+      "你可能也试过改变，但每当想往前迈一步，总有个声音说「你不行」「万一搞砸了呢」「别人会怎么看」。阿德勒会说：这不是你的错，但从此刻起，它是你的课题——过去无法改写，可「过去意味着什么」，解释权一直在你手里。你不是没有能力，你只是把太多的人生电量，耗在了不属于自己的课题上。",
+      "请不要急着推翻自己。改变对现在的你来说，不是「变成另一个人」，而是先做一件小事：今天，把一件本属于别人的烦恼，轻轻地还回去。哪怕只有一次，你也会尝到那种陌生的、轻飘飘的东西——它的名字叫自由。"]}
+  ];
+
+  /* ---------------- pixel sprites (24 x 32) ---------------- */
+  var PAL = {
+    K: "#1F3A5C", S: "#F4CDA4", s: "#E5B183", B: "#2B2B3A",
+    A: "#C0392B", a: "#96271B", W: "#FFFFFF",
+    F: "#E8862E", Y: "#F5C04A", T: "#7A5230",
+    G: "#BFE3F2", g: "#EAF7FD", P: "#8A6D4B", p: "#6E5638",
+    c: "#3A3A44", R: "#EFA8A0", o: "rgba(31,58,92,.14)"
+  };
+
+  var SPRITES = [
+    { colors: { H: "#6B4A2F", h: "#523A24", C: "#2E6FB7", D: "#1D4E89", L: "#5A9BD4" },
+      rows: [
+        "........................",
+        "........................",
+        ".........KKKKKK.........",
+        "........KHHHHHHK........",
+        ".......KHHHHHHHHK.......",
+        ".......KHhHHHHhHK.......",
+        ".......KSSSSSSSSK.......",
+        ".......KSSKSSKSSK.......",
+        ".......KSSSSSSSSK.......",
+        ".......KSSSKKSSSK.......",
+        "........KSSSSSSK........",
+        "..........KSSK..........",
+        ".......KAAACCCK.........",
+        "......KACCCCCCCAKAAA....",
+        ".....KACCCCCCCCKAA......",
+        ".....KCCCCCCCCCCKa......",
+        ".....KCCDCCCCDCCK.......",
+        ".....KCCCCCCCCCCK.......",
+        ".....KKCCCCCCCCKK.......",
+        "......KCCCCCCCCK........",
+        "......KCCCCCCCCK........",
+        ".......KKKKKKKK.........",
+        ".......KDDKKDDK.........",
+        ".......KDDK.KDDK........",
+        ".......KDDK.KDDK........",
+        ".......KDDK.KDDK........",
+        ".......KDDK.KDDK........",
+        "......KBBBK.KBBBK.......",
+        "......KBBBK.KBBBK.......",
+        "......ooooo...ooooo.....",
+        "........................",
+        "........................"
+      ]},
+    { colors: { H: "#2F2F38", h: "#1E1E26", C: "#3D86C6", D: "#25639C", L: "#7FB3E0" },
+      rows: [
+        ".............YY.........",
+        "............YFFY........",
+        "...........YFFFFY.......",
+        "...........FFFFFF.......",
+        "............FFFF........",
+        ".............FF.........",
+        "............TTTT........",
+        "............TTTT........",
+        ".............TT.........",
+        "......KKKKKK.KT.........",
+        ".....KHHHHHHKST.........",
+        ".....KHHHHHHKC..........",
+        ".....KSSSSSSKC..........",
+        ".....KSSKSSKSC..........",
+        ".....KSSSSSSSC..........",
+        ".....KSSSKKSSKC.........",
+        "......KSSSSSSK..........",
+        ".......KSSSK.C..........",
+        ".....KCCCCCCCKC.........",
+        "....KCCCCCCCCCCK........",
+        "....KCCCCCCCCCCK........",
+        "....KCCDCCDCCCK.........",
+        "....KCCCCCCCCCCK........",
+        ".....KCCCCCCCK..........",
+        "......KKKKKKKK..........",
+        ".....KDDK..KDDK.........",
+        ".....KDDK..KDDK.........",
+        ".....KDDK..KDDK.........",
+        ".....KDDK..KDDK.........",
+        "....KBBBK..KBBBK........",
+        "....ooooo...ooooo.......",
+        "........................"
+      ]},
+    { colors: { H: "#8A5A2B", h: "#6E4620", C: "#5A9BD4", D: "#3D7AB5", L: "#8FC3EC" },
+      rows: [
+        "........................",
+        "........................",
+        "....KKKKKK..............",
+        "...KHHHHHHK.............",
+        "...KHHHHHHK...KKKK......",
+        "..KHHHHHHHHK.KGggK.....",
+        "..KSSSSSSSSK.KGGgK.....",
+        "..KSSKSSKSSK.KGGGK.....",
+        "..KSSSSSSSSK..KKKK......",
+        "..KSSSSKKSSK...KK.......",
+        "...KSSSSSSK....KK.......",
+        "...KKSSSSKK...KK........",
+        "..KCCCCCCCCK..KK........",
+        ".KCCCCCCCCCCKKK.........",
+        ".KCCCCCCCCCCCK..........",
+        ".KCCDCCCCDCCK...........",
+        ".KCCCCCCCCCCCK..........",
+        "..KCCCCCCCCK............",
+        "..KCCCCCCCCK............",
+        "...KKKKKKKK.............",
+        "...KDDK.KDDK............",
+        "...KDDK.KDDK............",
+        "...KDDK.KDDK............",
+        "...KDDK.KDDK............",
+        "..KBBBK.KBBBK...........",
+        "..ooooo..ooooo..........",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................",
+        "........................"
+      ]},
+    { colors: { H: "#4A4A55", h: "#37373F", C: "#6E87A8", D: "#54687F", L: "#93A8C0" },
+      rows: [
+        "........................",
+        "........................",
+        "........................",
+        "........KKKKKK..........",
+        ".PPPPP.KHHHHHHK........",
+        ".PPPPPKHhHHHHhHK.......",
+        ".PPPPP.KSSSSSSK........",
+        ".PPpPP.KSSKSKS........",
+        ".PPPPP.KSSSSSSK........",
+        ".PPPPP.KSSKKSSK........",
+        ".PPPPP..KSSSSK.........",
+        ".PPPPPKCCCCCCCK........",
+        ".PPPPKCCCCCCCCCK.......",
+        ".PPPKCCCCCCCCCK........",
+        ".PPpKCCCCCDCCCCK.......",
+        ".PPPKCCCCCCCCCK........",
+        "..PPKCCCCCCCCK.........",
+        "...KCCCCCCCCK..........",
+        "...KCCCCCCCCK..........",
+        "....KKKKKKKK...........",
+        "....KDDK.KDDK..........",
+        "....KDDK.KDDK..........",
+        "....KDDK.KDDK..........",
+        "....KDDK.KDDK..c.......",
+        "...KBBBK.KBBBK..c......",
+        "...ooooo..ooooo..c.....",
+        "..................KKKK..",
+        ".................KccccK.",
+        ".................KccccK.",
+        ".................KccccK.",
+        "..................KKKK..",
+        "........................"
+      ]}
+  ];
+
+  function drawSprite(canvas, sprite, cellSize) {
+    var rows = sprite.rows.map(function (r) { return r.padEnd(24, "."); });
+    var cell = cellSize || 6;
+    canvas.width = 24 * cell;
+    canvas.height = 32 * cell;
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    rows.forEach(function (row, y) {
+      for (var x = 0; x < 24; x++) {
+        var ch = row[x];
+        if (ch === ".") continue;
+        ctx.fillStyle = sprite.colors[ch] || PAL[ch] || "#000";
+        ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+    });
+    return canvas;
+  }
+
+  /* ---------------- shared geometry ---------------- */
+  function radarPoint(cx, cy, R, i, f) {
+    var a = (-90 + 72 * i) * Math.PI / 180;
+    return [cx + R * f * Math.cos(a), cy + R * f * Math.sin(a)];
+  }
+
+  function renderRadar(svg, fracs) {
+    var CX = 110, CY = 106, R = 66;
+    var ns = "http://www.w3.org/2000/svg";
+    svg.innerHTML = "";
+    function pt(i, f) { return radarPoint(CX, CY, R, i, f); }
+    function poly(f, stroke) {
+      var p = document.createElementNS(ns, "polygon");
+      var pts = [];
+      for (var i = 0; i < 5; i++) { var q = pt(i, f); pts.push(q[0].toFixed(1) + "," + q[1].toFixed(1)); }
+      p.setAttribute("points", pts.join(" "));
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", stroke);
+      return p;
+    }
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      svg.appendChild(poly(f, f === 1 ? "#B9CFE8" : "#DCE7F2"));
+    });
+    for (var i = 0; i < 5; i++) {
+      var v = pt(i, 1);
+      var line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", CX); line.setAttribute("y1", CY);
+      line.setAttribute("x2", v[0]); line.setAttribute("y2", v[1]);
+      line.setAttribute("stroke", "#DCE7F2");
+      svg.appendChild(line);
+    }
+    var dataPts = [];
+    for (var j = 0; j < 5; j++) dataPts.push(pt(j, Math.max(fracs[j], 0.04)));
+    var dp = document.createElementNS(ns, "polygon");
+    dp.setAttribute("points", dataPts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "));
+    dp.setAttribute("fill", "rgba(46,124,196,.30)");
+    dp.setAttribute("stroke", "#1A5DA8");
+    dp.setAttribute("stroke-width", "2");
+    dp.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(dp);
+    dataPts.forEach(function (q) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", q[0]); c.setAttribute("cy", q[1]); c.setAttribute("r", 3.2);
+      c.setAttribute("fill", "#1A5DA8");
+      svg.appendChild(c);
+    });
+    for (var k = 0; k < 5; k++) {
+      var lp = pt(k, 1.24);
+      var t = document.createElementNS(ns, "text");
+      var cos = Math.cos((-90 + 72 * k) * Math.PI / 180);
+      t.setAttribute("x", lp[0]);
+      t.setAttribute("y", lp[1] + 3);
+      t.setAttribute("text-anchor", cos > 0.3 ? "start" : (cos < -0.3 ? "end" : "middle"));
+      t.setAttribute("font-size", "10.5");
+      t.setAttribute("fill", "#44607F");
+      t.textContent = DIM_SHORT[DIM_ORDER[k]];
+      svg.appendChild(t);
+    }
+  }
+
+  /* ---------------- card PNG export ---------------- */
+  var SANS = '-apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  var SERIF = '"Songti SC", "STSong", "SimSun", serif';
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function exportCard() {
+    var LW = 560, LH = 740;
+    var cv = document.createElement("canvas");
+    cv.width = LW * 2; cv.height = LH * 2;
+    var ctx = cv.getContext("2d");
+    ctx.scale(2, 2);
+    ctx.textAlign = "center";
+
+    // card background
+    roundRectPath(ctx, 0, 0, LW, LH, 18);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+
+    // clip everything to the rounded card
+    ctx.save();
+    roundRectPath(ctx, 0, 0, LW, LH, 18);
+    ctx.clip();
+
+    // watercolor band
+    var g = ctx.createLinearGradient(0, 0, LW, 56);
+    g.addColorStop(0, "#2E7CC4");
+    g.addColorStop(1, "#1A5DA8");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, LW, 56);
+    var rg1 = ctx.createRadialGradient(112, 8, 8, 112, 8, 120);
+    rg1.addColorStop(0, "rgba(255,255,255,.16)");
+    rg1.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = rg1;
+    ctx.fillRect(0, 0, LW, 56);
+    var rg2 = ctx.createRadialGradient(448, 52, 8, 448, 52, 130);
+    rg2.addColorStop(0, "rgba(11,46,94,.38)");
+    rg2.addColorStop(1, "rgba(11,46,94,0)");
+    ctx.fillStyle = rg2;
+    ctx.fillRect(0, 0, LW, 56);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "500 15px " + SANS;
+    ctx.fillText("被讨厌的勇气 · 心理测试", LW / 2, 35);
+
+    // pixel sprite
+    var sp = document.createElement("canvas");
+    drawSprite(sp, SPRITES[currentBand.sprite], 6);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(sp, (LW - 144) / 2, 80);
+
+    // score
+    var num = String(currentTotal);
+    ctx.font = "700 54px " + SANS;
+    var numW = ctx.measureText(num).width;
+    ctx.font = "400 14px " + SANS;
+    var unitW = ctx.measureText(" / 100 分").width;
+    var startX = (LW - numW - unitW) / 2;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1A5DA8";
+    ctx.font = "700 54px " + SANS;
+    ctx.fillText(num, startX, 330);
+    ctx.fillStyle = "#8A97A5";
+    ctx.font = "400 14px " + SANS;
+    ctx.fillText(" / 100 分", startX + numW + 8, 330);
+    ctx.textAlign = "center";
+
+    // band title + tagline
+    ctx.fillStyle = "#16395E";
+    ctx.font = "700 26px " + SERIF;
+    ctx.fillText(currentBand.title, LW / 2, 372);
+    ctx.fillStyle = "#C0392B";
+    ctx.font = "400 13px " + SANS;
+    ctx.fillText("“" + currentBand.tagline + "”", LW / 2, 400);
+
+    // radar on canvas
+    var CX = LW / 2, CY = 530, R = 80;
+    function pt(i, f) { return radarPoint(CX, CY, R, i, f); }
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      ctx.beginPath();
+      for (var i = 0; i <= 5; i++) {
+        var q = pt(i % 5, f);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.strokeStyle = f === 1 ? "#B9CFE8" : "#DCE7F2";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+    for (var i = 0; i < 5; i++) {
+      var v = pt(i, 1);
+      ctx.beginPath();
+      ctx.moveTo(CX, CY);
+      ctx.lineTo(v[0], v[1]);
+      ctx.strokeStyle = "#DCE7F2";
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (var j = 0; j <= 5; j++) {
+      var d = pt(j % 5, Math.max(currentFracs[j % 5], 0.04));
+      if (j === 0) ctx.moveTo(d[0], d[1]); else ctx.lineTo(d[0], d[1]);
+    }
+    ctx.fillStyle = "rgba(46,124,196,.30)";
+    ctx.fill();
+    ctx.strokeStyle = "#1A5DA8";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    for (var m = 0; m < 5; m++) {
+      var dd = pt(m, Math.max(currentFracs[m], 0.04));
+      ctx.beginPath();
+      ctx.arc(dd[0], dd[1], 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#1A5DA8";
+      ctx.fill();
+    }
+    ctx.font = "400 12px " + SANS;
+    ctx.fillStyle = "#44607F";
+    for (var k = 0; k < 5; k++) {
+      var lp = pt(k, 1.24);
+      var cos = Math.cos((-90 + 72 * k) * Math.PI / 180);
+      ctx.textAlign = cos > 0.3 ? "left" : (cos < -0.3 ? "right" : "center");
+      ctx.fillText(DIM_SHORT[DIM_ORDER[k]], lp[0], lp[1] + 4);
+    }
+    ctx.textAlign = "center";
+
+    // footer
+    ctx.fillStyle = "#FBF9F3";
+    ctx.fillRect(0, LH - 48, LW, 48);
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(0, LH - 48);
+    ctx.lineTo(LW, LH - 48);
+    ctx.strokeStyle = "#E4DCC9";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#8A97A5";
+    ctx.font = "400 12px " + SANS;
+    ctx.fillText("阿德勒心理学 · 自我探索量表", LW / 2, LH - 20);
+
+    ctx.restore();
+
+    // border
+    roundRectPath(ctx, 0.5, 0.5, LW - 1, LH - 1, 18);
+    ctx.strokeStyle = "#E4DCC9";
+    ctx.stroke();
+
+    cv.toBlob(function (blob) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "被讨厌的勇气-心理测试结果.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      var btn = $("saveBtn");
+      btn.textContent = "已保存，去相册查看";
+      setTimeout(function () { btn.textContent = "保存为图片"; }, 2200);
+    }, "image/png");
+  }
+
+  /* ---------------- quiz logic ---------------- */
+  var answers = new Array(Q.length).fill(null);
+  var idx = 0;
+  var advancing = false;
+  var currentBand = null;
+  var currentTotal = 0;
+  var currentFracs = [0, 0, 0, 0, 0];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var introEl = $("intro"), quizEl = $("quiz"), resultEl = $("result");
+
+  function show(el) {
+    [introEl, quizEl, resultEl].forEach(function (s) { s.classList.add("hidden"); });
+    el.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    var q = Q[idx];
+    $("qDim").textContent = DIMS[q.dim].name;
+    $("qNo").textContent = "第 " + (idx + 1) + " / " + Q.length + " 题";
+    $("barFill").style.width = (idx / Q.length * 100) + "%";
+    $("qText").textContent = q.text;
+    var box = $("opts");
+    box.innerHTML = "";
+    q.opts.forEach(function (opt, oi) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = opt[0];
+      b.addEventListener("click", function () { choose(oi, b); });
+      box.appendChild(b);
+    });
+    $("prevBtn").disabled = idx === 0;
+    quizEl.classList.remove("fade");
+    void quizEl.offsetWidth;
+    quizEl.classList.add("fade");
+  }
+
+  function choose(oi, btn) {
+    if (advancing) return;
+    advancing = true;
+    answers[idx] = Q[idx].opts[oi][1];
+    btn.classList.add("sel");
+    $("barFill").style.width = ((idx + 1) / Q.length * 100) + "%";
+    setTimeout(function () {
+      advancing = false;
+      if (idx < Q.length - 1) { idx++; renderQuestion(); }
+      else { showResult(); }
+    }, 320);
+  }
+
+  $("prevBtn").addEventListener("click", function () {
+    if (idx > 0) { idx--; renderQuestion(); }
+  });
+
+  $("startBtn").addEventListener("click", function () {
+    idx = 0;
+    show(quizEl);
+    renderQuestion();
+  });
+
+  $("retryBtn").addEventListener("click", function () {
+    answers = new Array(Q.length).fill(null);
+    idx = 0;
+    show(introEl);
+  });
+
+  $("saveBtn").addEventListener("click", exportCard);
+
+  $("shareBtn").addEventListener("click", function () {
+    var url = location.href;
+    var done = function () {
+      $("shareBtn").textContent = "已复制，去粘贴给朋友吧";
+      setTimeout(function () { $("shareBtn").textContent = "复制链接"; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+    } else {
+      fallbackCopy(url, done);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { window.prompt("手动复制链接：", text); }
+    document.body.removeChild(ta);
+  }
+
+  function showResult() {
+    var dimRaw = {};
+    DIM_ORDER.forEach(function (d) { dimRaw[d] = 0; });
+    Q.forEach(function (q, i) { dimRaw[q.dim] += answers[i] || 0; });
+
+    // 后台计算：每个维度原始 0-9 分换算为 0-20 分；总分为五维之和，满分 100
+    var dimScore = {};
+    var total = 0;
+    DIM_ORDER.forEach(function (d) {
+      dimScore[d] = Math.round(dimRaw[d] / 9 * 20);
+      total += dimScore[d];
+    });
+
+    var band = BANDS.find(function (b) { return total >= b.min; });
+    currentBand = band;
+    currentTotal = total;
+    currentFracs = DIM_ORDER.map(function (d) { return dimScore[d] / 20; });
+
+    $("scoreNum").textContent = total;
+    $("bandTitle").textContent = band.title;
+    $("tagline").textContent = "“" + band.tagline + "”";
+
+    drawSprite($("sprite"), SPRITES[band.sprite], 6);
+    renderRadar($("radar"), currentFracs);
+
+    var interp = $("interp");
+    interp.innerHTML = "";
+    band.paras.forEach(function (t) {
+      var p = document.createElement("p");
+      p.textContent = t;
+      interp.appendChild(p);
+    });
+
+    var keys = DIM_ORDER.slice();
+    var lowKey = keys[0], highKey = keys[0];
+    keys.forEach(function (k) {
+      if (dimScore[k] < dimScore[lowKey]) lowKey = k;
+      if (dimScore[k] > dimScore[highKey]) highKey = k;
+    });
+
+    $("adviceTitle").textContent = "给「" + DIMS[lowKey].name + "」的一剂勇气";
+    $("adviceText").textContent = DIMS[lowKey].advice + "（你的优势维度是「" + DIMS[highKey].name + "」，可以继续依靠它。）";
+
+    show(resultEl);
+  }
+})();
+</script>
+</body>
+</html>
